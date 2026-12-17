@@ -1,0 +1,169 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyP3Cj+OTvIlb1wo2bxWqS4q",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/NGcoding08/Python-code-maths/blob/main/Newton%20Raphson%20method\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "cujgyZi55Gnp",
+        "outputId": "daa1edc7-b369-4ced-f910-b18a28d86919"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "The root of the equation is:-3.137\n"
+          ]
+        }
+      ],
+      "source": [
+        "import math\n",
+        "from math import exp\n",
+        "def f(x):\n",
+        "  return x**2 * math.sin(x) - exp(x) * math.cos(x)\n",
+        "def df(x):\n",
+        "  return 2*x * math.sin(x) + x**2*math.cos(x) - exp(x) * math.cos(x) - exp(x) * math.sin(x)\n",
+        "x=-4\n",
+        "tolerance = 0.0001\n",
+        "while True:\n",
+        "  x_new = x - f(x) / df(x)\n",
+        "  if abs(x_new - x) < tolerance:\n",
+        "    break\n",
+        "  x = x_new\n",
+        "print (f\"The root of the equation is:{x_new:.3f}\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import math\n",
+        "from math import exp\n",
+        "def f(x):\n",
+        "  return exp(-2*x) * math.sin(x) + math.cos(x)\n",
+        "def df(x):\n",
+        "  return -exp(-2*x) * math.sin(x) + exp(-2*x) * math.cos(x) - math.sin(x)\n",
+        "x=-4\n",
+        "while True:\n",
+        "  x_new = x - f(x) / df(x)\n",
+        "  if abs(x_new - x) < 0.0001:\n",
+        "    break\n",
+        "  x = x_new\n",
+        "print (f\"The root of the equation is:{x_new:.3f}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bvCRVeR75h_U",
+        "outputId": "1c10acc7-1103-47fd-9a0c-ab067bca310b"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "The root of the equation is:-3.143\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def f(x):\n",
+        "  return x**3+5*x**2-19*x+3\n",
+        "def df(x):\n",
+        "  return 3*x**2+10*x-19\n",
+        "x=3.0\n",
+        "tolerance=0.0001\n",
+        "while True:\n",
+        "  x_new = x - f(x) / df(x)\n",
+        "  if abs (x_new-x) < tolerance:\n",
+        "    break\n",
+        "  x=x_new\n",
+        "print(round(x_new,3))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DA9nrkF45pv4",
+        "outputId": "c9fc65cc-6256-48c0-e56c-ac8b1023d1fd"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "2.399\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from math import sin,cos\n",
+        "def f(x):\n",
+        "  return 5*x*sin(x)-3*x\n",
+        "def df(x):\n",
+        "  return 5*sin(x)+5*x*cos(x)-3\n",
+        "x=2.5\n",
+        "while True:\n",
+        "  x_new= x-f(x)/df(x)\n",
+        "  if abs(x_new-x) > 0.0001:\n",
+        "    break\n",
+        "  x=x_new\n",
+        "print(round(x_new,3))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "4a1DDXpZ5w8Z",
+        "outputId": "6b4e96ce-aec4-4c90-dc91-5088a5e7a89b"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "2.498\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
